@@ -1,7 +1,12 @@
 package com.example.appeventos.controller;
 
+import com.cristian.appeventos.componentes.CampoTextoValidado;
+import com.cristian.appeventos.componentes.ValoracionEvento;
+import com.cristian.appeventos.componentes.SelectorModalidad;
+
 import com.example.appeventos.model.Evento;
 import com.example.appeventos.persistence.RepositorioEventosCSV;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
@@ -59,7 +64,7 @@ public class FormularioEventoController {
     @FXML private Label lblTitulo;
     @FXML private VBox contenedorFormulario;
     @FXML private ComboBox<String> cbCategoria;
-    @FXML private TextField txtNombre;
+    @FXML private CampoTextoValidado txtNombre;
     @FXML private HBox filaDeporte;
     @FXML private TextField txtDeporte;
     @FXML private ComboBox<String> cbTipo;
@@ -71,9 +76,7 @@ public class FormularioEventoController {
     @FXML private DatePicker dpFecha;
     @FXML private Spinner<Integer> spAforo;
     @FXML private ComboBox<String> cbPublico;
-    @FXML private RadioButton rbPresencial;
-    @FXML private RadioButton rbOnline;
-    @FXML private RadioButton rbHibrido;
+    @FXML private SelectorModalidad selectorModalidad;
     @FXML private HBox filaInscripcion;
     @FXML private CheckBox chkInscripcion;
     @FXML private HBox filaMaterial;
@@ -82,12 +85,9 @@ public class FormularioEventoController {
     @FXML private CheckBox chkDestacado;
     @FXML private HBox filaGratuito;
     @FXML private CheckBox chkGratuito;
-    @FXML private Slider slInteres;
-    @FXML private Slider slDifusion;
-    @FXML private Slider slOrganizacion;
-    @FXML private Label lblInteres;
-    @FXML private Label lblDifusion;
-    @FXML private Label lblOrganizacion;
+    @FXML private ValoracionEvento slInteres;
+    @FXML private ValoracionEvento slDifusion;
+    @FXML private ValoracionEvento slOrganizacion;
     @FXML private TextArea txtDescripcion;
 
     /**
@@ -210,14 +210,6 @@ public class FormularioEventoController {
 
         cbPublico.setPromptText("Escribe el público objetivo");
         configurarAforo();
-        rbPresencial.setToggleGroup(grupoModalidad);
-        rbOnline.setToggleGroup(grupoModalidad);
-        rbHibrido.setToggleGroup(grupoModalidad);
-        rbPresencial.setSelected(true);
-
-        prepararSlider(slInteres, lblInteres);
-        prepararSlider(slDifusion, lblDifusion);
-        prepararSlider(slOrganizacion, lblOrganizacion);
 
         cbCategoria.setOnAction(evento -> {
             if (!actualizandoCategoria && cbCategoria.getValue() != null) {
@@ -503,7 +495,7 @@ public class FormularioEventoController {
             return;
         }
         // Si no encuentra un nombre que guardar
-        if (txtNombre.getText().trim().isEmpty()) {
+        if (!txtNombre.validar()) {
             mostrarError("Introduce el nombre del evento.");
             return;
         }
@@ -622,7 +614,7 @@ public class FormularioEventoController {
      */
     private String[] crearDatos(String categoria, String publico, String modalidad) {
         List<String> datos = new ArrayList<>();
-        datos.add(txtNombre.getText().trim());
+        datos.add(txtNombre.getTexto().trim());
 
         // Dependiendo de la categoría se guardan los datos recopilados
         switch (categoria) {
@@ -671,9 +663,9 @@ public class FormularioEventoController {
         }
 
         // Datos que son universales entre las 4 categorías
-        datos.add(String.valueOf((int) slInteres.getValue()));
-        datos.add(String.valueOf((int) slDifusion.getValue()));
-        datos.add(String.valueOf((int) slOrganizacion.getValue()));
+        datos.add(String.valueOf(slInteres.getValor()));
+        datos.add(String.valueOf(slDifusion.getValor()));
+        datos.add(String.valueOf(slOrganizacion.getValor()));
         datos.add(txtDescripcion.getText().trim());
 
         return datos.toArray(new String[0]);
@@ -689,10 +681,7 @@ public class FormularioEventoController {
      *         ningún botón activo
      */
     private String obtenerModalidad() {
-        if (rbPresencial.isSelected()) return "Presencial";
-        if (rbOnline.isSelected()) return "Online";
-        if (rbHibrido.isSelected()) return "Híbrido";
-        return "";
+        return selectorModalidad.getModalidad();
     }
 
     /**
@@ -711,7 +700,7 @@ public class FormularioEventoController {
     private void cargarEvento(Evento evento) {
         String[] datos = evento.getDatos();
         String categoria = evento.getCategoria();
-        txtNombre.setText(dato(datos, 0));
+        txtNombre.setTexto(dato(datos, 0));
 
         // Según la categoría del evento cargamos los datos de cada campo en la posición deseada
         switch (categoria) {
@@ -835,11 +824,7 @@ public class FormularioEventoController {
      * @param modalidad modalidad que se desea restaurar en el formulario
      */
     private void seleccionarModalidad(String modalidad) {
-        switch (modalidad) {
-            case "Online" -> rbOnline.setSelected(true);
-            case "Híbrido" -> rbHibrido.setSelected(true);
-            default -> rbPresencial.setSelected(true);
-        }
+        selectorModalidad.setModalidad(modalidad);
     }
 
     /**
@@ -854,11 +839,12 @@ public class FormularioEventoController {
      * @param difusion posición correspondiente a la valoración de difusión
      * @param organizacion posición correspondiente a la valoración de organización
      */
-    private void establecerSliders(String[] datos, int interes, int difusion, int organizacion) {
-        slInteres.setValue(enteroEntre(dato(datos, interes)));
-        slDifusion.setValue(enteroEntre(dato(datos, difusion)));
-        slOrganizacion.setValue(enteroEntre(dato(datos, organizacion)));
-    }
+     private void establecerSliders(String[] datos, int interes,
+                                   int difusion, int organizacion) {
+         slInteres.setValor(interes);
+         slDifusion.setValor(difusion);
+         slOrganizacion.setValor(organizacion);
+     }
 
     /**
      * Convierte un texto a un entero válido para los deslizadores.
@@ -893,7 +879,7 @@ public class FormularioEventoController {
      */
     @FXML
     private void limpiarFormulario() {
-        txtNombre.clear();
+        txtNombre.limpiar();
         txtDeporte.clear();
         txtTematica.clear();
         cbTipo.setValue(null);
@@ -903,14 +889,13 @@ public class FormularioEventoController {
         spAforo.getValueFactory().setValue(1);
         cbPublico.setValue(null);
         cbPublico.getEditor().clear();
-        rbPresencial.setSelected(true);
         chkInscripcion.setSelected(false);
         chkMaterial.setSelected(false);
         chkDestacado.setSelected(false);
         chkGratuito.setSelected(false);
-        slInteres.setValue(5);
-        slDifusion.setValue(5);
-        slOrganizacion.setValue(5);
+        slInteres.setValor(5);
+        slDifusion.setValor(5);
+        slOrganizacion.setValor(5);
         txtDescripcion.clear();
     }
 

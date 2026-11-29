@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.cristian.appeventos.componentes.CampoTextoValidado?>
+
+<?import com.cristian.appeventos.componentes.ValoracionEvento?>
+
+<?import com.cristian.appeventos.componentes.SelectorModalidad?>
+
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
@@ -23,8 +29,11 @@
             <Separator />
             <!-- Nombre del evento -->
             <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
-                <Label prefWidth="215.0" styleClass="field-label" text="Nombre del evento" />
-                <TextField fx:id="txtNombre" maxWidth="Infinity" promptText="Nombre del evento" HBox.hgrow="ALWAYS" />
+                <CampoTextoValidado fx:id="txtNombre"
+                                    titulo="Nombre del evento"
+                                    mensajeError="Introduce el nombre del evento."
+                                    maxWidth="Infinity"
+                                    HBox.hgrow="ALWAYS"/>
             </HBox>
             <!-- Deporte o disciplina -->
             <HBox fx:id="filaDeporte" alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
@@ -67,14 +76,9 @@
                 <ComboBox fx:id="cbPublico" maxWidth="Infinity" promptText="Escribe el público objetivo" HBox.hgrow="ALWAYS" />
             </HBox>
             <!-- Modalidad -->
-            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
-                <Label prefWidth="215.0" styleClass="field-label" text="Modalidad" />
-                <HBox alignment="CENTER_LEFT" spacing="18.0">
-                    <RadioButton fx:id="rbPresencial" text="Presencial" />
-                    <RadioButton fx:id="rbOnline" text="Online" />
-                    <RadioButton fx:id="rbHibrido" text="Híbrido" />
-                </HBox>
-            </HBox>
+            <SelectorModalidad fx:id="selectorModalidad"
+                               titulo="Modalidad"
+                               maxWidth="Infinity"/>
             <!-- Inscripción previa -->
             <HBox fx:id="filaInscripcion" alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="¿Requiere inscripción previa?" />
@@ -97,23 +101,26 @@
             </HBox>
             <!-- Interés esperado -->
             <Separator />
-            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
-                <Label prefWidth="215.0" styleClass="field-label" text="Interés esperado" />
-                <Slider fx:id="slInteres" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblInteres" prefWidth="22.0" text="5" />
-            </HBox>
+            <ValoracionEvento fx:id="slInteres"
+                              titulo="Interés"
+                              minimo="1"
+                              maximo="10"
+                              valor="5"
+                              maxWidth="Infinity"/>
             <!-- Difusión prevista -->
-            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
-                <Label prefWidth="215.0" styleClass="field-label" text="Difusión prevista" />
-                <Slider fx:id="slDifusion" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblDifusion" prefWidth="22.0" text="5" />
-            </HBox>
+            <ValoracionEvento fx:id="slDifusion"
+                              titulo="Difusión"
+                              minimo="1"
+                              maximo="10"
+                              valor="5"
+                              maxWidth="Infinity"/>
             <!-- Organización del evento -->
-            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
-                <Label prefWidth="215.0" styleClass="field-label" text="Organización" />
-                <Slider fx:id="slOrganizacion" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblOrganizacion" prefWidth="22.0" text="5" />
-            </HBox>
+            <ValoracionEvento fx:id="slOrganizacion"
+                              titulo="Organización"
+                              minimo="1"
+                              maximo="10"
+                              valor="5"
+                              maxWidth="Infinity"/>
             <!-- Descripción del evento -->
             <VBox spacing="8.0">
                 <Label styleClass="field-label" text="Descripción del evento" />
