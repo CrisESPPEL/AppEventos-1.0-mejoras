@@ -47,10 +47,35 @@ import java.util.function.Consumer;
  * almacenados. Una vez completada correctamente la operación de
  * persistencia, notifica el resultado mediante una función de retorno.</p>
  *
- * @see Evento
- * @see RepositorioEventosCSV
+ * <p> Índice de las funciones presentes en esta clase: </p>
+ * <ul>
+ *   <li> 1. initialize() --> Línea 190 </li>
+ *   <li> 2. configurar() --> Línea 273 </li>
+ *   <li> 3. guardarEvento() --> Línea 324 </li>
+ *   <li> 4. crearDatos() --> Línea 452 </li>
+ *   <li> 5. cargarEvento() --> Línea 525 </li>
+ *   <li> 6. limpiarFormulario() --> Línea 599 </li>
+ *   <li> 7. actualizarCamposCategoria() --> Línea 642 </li>
+ *   <li> 8. aplicarPaletaCategoria() --> Línea 688 </li>
+ *   <li> 9. obtenerFechaIntroducida() --> Línea 719 </li>
+ *   <li> 10. configurarAforo() --> Línea 753 </li>
+ *   <li> 11. establecerAforo() --> Línea 791 </li>
+ *   <li> 12. establecerSliders() --> Línea 813 </li>
+ *   <li> 13. seleccionarModalidad() --> Línea 830 </li>
+ *   <li> 14. dato() --> Línea 848 </li>
+ *   <li> 15. fecha() --> Línea 865 </li>
+ *   <li> 16. enteroEntre() --> Línea 886 </li>
+ *   <li> 17. mostrarFila() --> Línea 907 </li>
+ *   <li> 18. mostrarError() --> Línea 922 </li>
+ *   <li> 19. mostrarConfirmacion() --> Línea 939 </li>
+ * </ul>
+ *
+ * @see com.example.appeventos.model.Evento
+ * @see com.example.appeventos.persistence.RepositorioEventosCSV
  */
+
 public class FormularioEventoController {
+
 
     /**
      * Referencias a los controles gráficos definidos en
@@ -90,17 +115,20 @@ public class FormularioEventoController {
     @FXML private ValoracionEvento slOrganizacion;
     @FXML private TextArea txtDescripcion;
 
+
     /**
      * Agrupa los botones de selección de modalidad para permitir
      * una única opción activa entre Presencial, Online e Híbrido.
      */
     private final ToggleGroup grupoModalidad = new ToggleGroup();
 
+
     /**
      * Componente encargado de realizar las operaciones de lectura,
      * creación y actualización de eventos en los archivos CSV.
      */
     private final RepositorioEventosCSV repositorio = new RepositorioEventosCSV();
+
 
     /**
      * Evento que se está modificando, o {@code null} cuando el formulario
@@ -110,6 +138,7 @@ public class FormularioEventoController {
      * durante una operación de edición.</p>
      */
     private Evento eventoOriginal;
+
 
     /**
      * Función de retorno ejecutada después de completar correctamente
@@ -121,12 +150,14 @@ public class FormularioEventoController {
      */
     private Consumer<Boolean> alGuardar = correcto -> { };
 
+
     /**
      * Indicador utilizado para evitar que el cambio programático de
      * categoría durante la configuración inicial active innecesariamente
      * el manejador de selección del ComboBox.
      */
     private boolean actualizandoCategoria;
+
 
     /**
      * Formato de presentación y validación de fechas del formulario.
@@ -135,6 +166,7 @@ public class FormularioEventoController {
      * rechazar fechas que no existan en el calendario.</p>
      */
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
+
 
     /**
      * Inicializa y configura los controles del formulario después
@@ -218,6 +250,7 @@ public class FormularioEventoController {
         });
     }
 
+
     /**
      * Configura el formulario según el modo de operación solicitado.
      *
@@ -257,203 +290,6 @@ public class FormularioEventoController {
         }
     }
 
-    /**
-     * Obtiene y valida la fecha escrita en el editor del DatePicker.
-     *
-     * <p>El texto introducido se analiza utilizando el formato estricto
-     * definido por {@code FORMATO_FECHA}. Cuando la fecha es válida,
-     * se actualiza también el valor interno del DatePicker.</p>
-     *
-     * <p>Los campos vacíos y las fechas que no cumplen el formato
-     * establecido se consideran entradas no válidas.</p>
-     *
-     * @return fecha convertida a {@link LocalDate}, o {@code null}
-     *         cuando el campo está vacío o contiene una fecha inválida
-     */
-    private LocalDate obtenerFechaIntroducida() {
-
-        String texto = dpFecha.getEditor().getText();
-
-        if (texto == null || texto.isBlank()) {
-            return null;
-        }
-
-        try {
-
-            LocalDate fecha =
-                    LocalDate.parse(texto.trim(), FORMATO_FECHA);
-
-            dpFecha.setValue(fecha);
-
-            return fecha;
-
-        } catch (DateTimeParseException e) {
-            return null;
-        }
-    }
-
-    /**
-     * Configura el Spinner destinado a introducir el aforo del evento.
-     *
-     * <p>Establece un valor mínimo de 1 y un máximo de 1.000.000,
-     * con un valor inicial de 1. También incorpora un filtro de entrada
-     * para limitar el contenido del editor a caracteres numéricos
-     * y evitar entradas superiores a siete dígitos.</p>
-     *
-     * <p>La validación definitiva del valor introducido se realiza
-     * posteriormente durante el proceso de guardado.</p>
-     */
-    private void configurarAforo() {
-
-        SpinnerValueFactory.IntegerSpinnerValueFactory fabrica =
-                new SpinnerValueFactory.IntegerSpinnerValueFactory(
-                        1, 1_000_000, 1
-                );
-
-        spAforo.setValueFactory(fabrica);
-
-        TextFormatter<Integer> formatter = new TextFormatter<>(
-                new IntegerStringConverter(), 1,
-                cambio -> {
-                    String nuevoTexto = cambio.getControlNewText();
-
-                    if (nuevoTexto.isEmpty()
-                            || nuevoTexto.matches("\\d{1,7}")) {
-                        return cambio;
-                    }
-
-                    return null;
-                }
-        );
-
-        spAforo.getEditor().setTextFormatter(formatter);
-    }
-
-    /**
-     * Inicializa un deslizador y sincroniza su valor con una etiqueta.
-     *
-     * <p>Configura el intervalo permitido entre 1 y 10, establece
-     * el valor inicial en 5 y activa las marcas y etiquetas de escala.
-     * Además, registra un listener para actualizar automáticamente
-     * el texto de la etiqueta cuando cambia el valor del deslizador.</p>
-     *
-     * @param slider control deslizante que se desea configurar
-     * @param etiquetaValor etiqueta que mostrará el valor seleccionado
-     */
-    private void prepararSlider(Slider slider, Label etiquetaValor) {
-        slider.setMin(1);
-        slider.setMax(10);
-        slider.setValue(5);
-        slider.setMajorTickUnit(1);
-        slider.setMinorTickCount(0);
-        slider.setShowTickLabels(true);
-        slider.setShowTickMarks(true);
-        slider.setSnapToTicks(true);
-        slider.setBlockIncrement(1);
-        slider.valueProperty().addListener((observable, anterior, nuevo) ->
-                etiquetaValor.setText(String.valueOf(nuevo.intValue())));
-        etiquetaValor.setText("5");
-    }
-
-    /**
-     * Adapta el contenido del formulario a la categoría seleccionada.
-     *
-     * <p>El metodo determina qué controles deben mostrarse y qué
-     * opciones estarán disponibles en las listas desplegables.</p>
-     *
-     * <p>La configuración específica es la siguiente:</p>
-     * <ul>
-     *   <li>Música: opciones de conciertos, festivales y recitales.</li>
-     *   <li>Tecnología: temática, nivel e inscripción.</li>
-     *   <li>Deportes: disciplina y disponibilidad de material.</li>
-     *   <li>Cultura: posibilidad de indicar si el evento es gratuito.</li>
-     * </ul>
-     *
-     * <p>También actualiza la paleta visual correspondiente y reinicia
-     * las opciones de tipo y nivel para evitar conservar selecciones
-     * incompatibles con la nueva categoría.</p>
-     *
-     * @param categoria categoría cuyos controles y opciones se
-     *                   desean configurar
-     */
-    private void actualizarCamposCategoria(String categoria) {
-        aplicarPaletaCategoria(categoria);
-
-        boolean musica = "Música".equals(categoria);
-        boolean tecnologia = "Tecnología".equals(categoria);
-        boolean deportes = "Deportes".equals(categoria);
-        boolean cultura = "Cultura".equals(categoria);
-
-        mostrarFila(filaDeporte, deportes);
-        mostrarFila(filaTematica, tecnologia);
-        mostrarFila(filaNivel, tecnologia);
-        mostrarFila(filaInscripcion, tecnologia);
-        mostrarFila(filaMaterial, deportes);
-        mostrarFila(filaDestacado, !tecnologia);
-        mostrarFila(filaGratuito, cultura);
-
-        List<String> tipos = switch (categoria) {
-            case "Música" -> List.of("Concierto", "Festival", "Recital");
-            case "Tecnología" -> List.of("Charla", "Taller", "Feria", "Jornada");
-            case "Deportes" -> List.of("Competición", "Torneo", "Exhibición", "Actividad deportiva");
-            case "Cultura" -> List.of("Exposición", "Obra de teatro", "Cine", "Feria", "Encuentro cultural");
-            default -> List.of();
-        };
-        cbTipo.getItems().setAll(tipos);
-        cbTipo.setValue(null);
-
-        cbNivel.getItems().setAll("Iniciación", "Intermedio", "Avanzado");
-        cbNivel.setValue(null);
-
-        if (musica || tecnologia || deportes || cultura) {
-            // Todas las categorías mantienen los mismos controles comunes.
-            cbPublico.setPromptText("Escribe el público objetivo");
-        }
-    }
-
-    /**
-     * Aplica al contenedor principal la clase CSS asociada a una categoría.
-     *
-     * <p>Primero elimina las clases visuales de las categorías anteriores
-     * y después incorpora la correspondiente a la selección actual.
-     * De esta forma, los estilos definidos en la hoja CSS pueden adaptar
-     * los colores del formulario sin acumular clases incompatibles.</p>
-     *
-     * @param categoria categoría cuya paleta visual se desea aplicar
-     */
-    private void aplicarPaletaCategoria(String categoria) {
-        contenedorFormulario.getStyleClass().removeAll(
-                "evento-musica", "evento-tecnologia", "evento-deportes", "evento-cultura");
-
-        String clase = switch (categoria) {
-            case "Música" -> "evento-musica";
-            case "Tecnología" -> "evento-tecnologia";
-            case "Deportes" -> "evento-deportes";
-            case "Cultura" -> "evento-cultura";
-            default -> null;
-        };
-
-        if (clase != null) {
-            contenedorFormulario.getStyleClass().add(clase);
-        }
-    }
-
-    /**
-     * Controla la visibilidad y la participación de una fila en el diseño.
-     *
-     * <p>Además de modificar la propiedad de visibilidad, actualiza
-     * la propiedad {@code managed}. Esto permite que JavaFX reserve
-     * espacio para la fila únicamente cuando está visible, evitando
-     * huecos en el formulario.</p>
-     *
-     * @param fila contenedor horizontal que se desea controlar
-     * @param mostrar {@code true} para mostrar y gestionar la fila;
-     *                {@code false} para ocultarla y retirarla del diseño
-     */
-    private void mostrarFila(HBox fila, boolean mostrar) {
-        fila.setVisible(mostrar);
-        fila.setManaged(mostrar);
-    }
 
     /**
      * Valida y almacena los datos introducidos en el formulario.
@@ -566,7 +402,7 @@ public class FormularioEventoController {
             return;
         }
 
-        String modalidad = obtenerModalidad();
+        String modalidad = selectorModalidad.getModalidad();
         // Si no encuentra una modalidad que guardar
         if (modalidad.isEmpty()) {
             mostrarError("Selecciona una modalidad.");
@@ -589,6 +425,7 @@ public class FormularioEventoController {
             mostrarError("No se pudo guardar el evento: " + e.getMessage());
         }
     }
+
 
     /**
      * Construye el array de datos que representa la información del evento.
@@ -671,18 +508,6 @@ public class FormularioEventoController {
         return datos.toArray(new String[0]);
     }
 
-    /**
-     * Obtiene la modalidad seleccionada mediante los botones de opción.
-     *
-     * <p>Reconoce las modalidades Presencial, Online e Híbrido,
-     * devolviendo el valor textual correspondiente a la selección activa.</p>
-     *
-     * @return modalidad seleccionada o una cadena vacía si no hay
-     *         ningún botón activo
-     */
-    private String obtenerModalidad() {
-        return selectorModalidad.getModalidad();
-    }
 
     /**
      * Restaura en los controles del formulario la información de un evento.
@@ -757,114 +582,6 @@ public class FormularioEventoController {
         }
     }
 
-    /**
-     * Recupera un elemento de un array de datos con comprobación de límites.
-     *
-     * <p>Comprueba que el índice se encuentre dentro del rango disponible
-     * y que el valor almacenado no sea {@code null}. Esta protección
-     * permite manejar estructuras incompletas sin provocar errores
-     * de acceso a posiciones inexistentes.</p>
-     *
-     * @param datos array que contiene la información del evento
-     * @param indice posición del elemento que se desea recuperar
-     * @return valor correspondiente al índice indicado o una cadena vacía
-     *         cuando el índice no es válido o el contenido es nulo
-     */
-    private String dato(String[] datos, int indice) {
-        return indice >= 0 && indice < datos.length && datos[indice] != null ? datos[indice] : "";
-    }
-
-    /**
-     * Convierte una representación textual ISO de fecha a LocalDate.
-     *
-     * <p>Este metodo se utiliza al recuperar fechas almacenadas
-     * en los registros CSV. Los valores vacíos o que no puedan
-     * interpretarse como fechas válidas producen un resultado nulo.</p>
-     *
-     * @param texto representación textual de la fecha, normalmente
-     *              en formato ISO {@code yyyy-MM-dd}
-     * @return objeto {@link LocalDate} cuando la conversión es válida;
-     *         {@code null} en caso de texto vacío o inválido
-     */
-    private LocalDate fecha(String texto) {
-        if (texto == null || texto.isBlank()) return null;
-        try {
-            return LocalDate.parse(texto);
-        } catch (RuntimeException e) {
-            return null;
-        }
-    }
-
-    /**
-     * Establece en el Spinner el aforo recuperado de un evento.
-     *
-     * <p>Convierte el texto recibido a un número entero y limita
-     * su valor al intervalo comprendido entre 1 y 1.000.000.</p>
-     *
-     * <p>Cuando el contenido no es numérico, se establece el valor
-     * predeterminado de 1.</p>
-     *
-     * @param texto valor textual del aforo almacenado en el evento
-     */
-    private void establecerAforo(String texto) {
-        try {
-            int valor = Integer.parseInt(texto);
-            spAforo.getValueFactory().setValue(Math.max(1, Math.min(1_000_000, valor)));
-        } catch (NumberFormatException e) {
-            spAforo.getValueFactory().setValue(1);
-        }
-    }
-
-    /**
-     * Activa el botón de opción correspondiente a una modalidad.
-     *
-     * <p>Identifica las opciones Online e Híbrido. Para cualquier
-     * otro valor, selecciona Presencial como modalidad predeterminada.</p>
-     *
-     * @param modalidad modalidad que se desea restaurar en el formulario
-     */
-    private void seleccionarModalidad(String modalidad) {
-        selectorModalidad.setModalidad(modalidad);
-    }
-
-    /**
-     * Restaura los valores de los tres deslizadores a partir del array.
-     *
-     * <p>Cada deslizador utiliza el índice indicado para localizar
-     * su valor en la estructura de datos. La conversión y el control
-     * de los límites se delegan en {@code enteroEntre()}.</p>
-     *
-     * @param datos array que contiene los datos del evento
-     * @param interes posición correspondiente a la valoración de interés
-     * @param difusion posición correspondiente a la valoración de difusión
-     * @param organizacion posición correspondiente a la valoración de organización
-     */
-    private void establecerSliders(String[] datos, int interes,
-                                   int difusion, int organizacion) {
-
-        slInteres.setValor(enteroEntre(dato(datos, interes)));
-        slDifusion.setValor(enteroEntre(dato(datos, difusion)));
-        slOrganizacion.setValor(enteroEntre(dato(datos, organizacion)));
-    }
-
-    /**
-     * Convierte un texto a un entero válido para los deslizadores.
-     *
-     * <p>El resultado se limita al intervalo comprendido entre 1 y 10.
-     * Si el texto no representa un número entero válido, se devuelve
-     * el valor predeterminado de 5.</p>
-     *
-     * @param texto valor textual que se desea convertir
-     * @return número entero comprendido entre 1 y 10, o 5 si la
-     *         conversión no es posible
-     */
-    private int enteroEntre(String texto) {
-        try {
-            return Math.max(1, Math.min(10, Integer.parseInt(texto)));
-        } catch (NumberFormatException e) {
-            return 5;
-        }
-    }
 
     /**
      * Restablece los controles del formulario a sus valores iniciales.
@@ -900,6 +617,299 @@ public class FormularioEventoController {
         txtDescripcion.clear();
     }
 
+
+    /**
+     * Adapta el contenido del formulario a la categoría seleccionada.
+     *
+     * <p>El metodo determina qué controles deben mostrarse y qué
+     * opciones estarán disponibles en las listas desplegables.</p>
+     *
+     * <p>La configuración específica es la siguiente:</p>
+     * <ul>
+     *   <li>Música: opciones de conciertos, festivales y recitales.</li>
+     *   <li>Tecnología: temática, nivel e inscripción.</li>
+     *   <li>Deportes: disciplina y disponibilidad de material.</li>
+     *   <li>Cultura: posibilidad de indicar si el evento es gratuito.</li>
+     * </ul>
+     *
+     * <p>También actualiza la paleta visual correspondiente y reinicia
+     * las opciones de tipo y nivel para evitar conservar selecciones
+     * incompatibles con la nueva categoría.</p>
+     *
+     * @param categoria categoría cuyos controles y opciones se
+     *                   desean configurar
+     */
+    private void actualizarCamposCategoria(String categoria) {
+        aplicarPaletaCategoria(categoria);
+
+        boolean musica = "Música".equals(categoria);
+        boolean tecnologia = "Tecnología".equals(categoria);
+        boolean deportes = "Deportes".equals(categoria);
+        boolean cultura = "Cultura".equals(categoria);
+
+        mostrarFila(filaDeporte, deportes);
+        mostrarFila(filaTematica, tecnologia);
+        mostrarFila(filaNivel, tecnologia);
+        mostrarFila(filaInscripcion, tecnologia);
+        mostrarFila(filaMaterial, deportes);
+        mostrarFila(filaDestacado, !tecnologia);
+        mostrarFila(filaGratuito, cultura);
+
+        List<String> tipos = switch (categoria) {
+            case "Música" -> List.of("Concierto", "Festival", "Recital");
+            case "Tecnología" -> List.of("Charla", "Taller", "Feria", "Jornada");
+            case "Deportes" -> List.of("Competición", "Torneo", "Exhibición", "Actividad deportiva");
+            case "Cultura" -> List.of("Exposición", "Obra de teatro", "Cine", "Feria", "Encuentro cultural");
+            default -> List.of();
+        };
+        cbTipo.getItems().setAll(tipos);
+        cbTipo.setValue(null);
+
+        cbNivel.getItems().setAll("Iniciación", "Intermedio", "Avanzado");
+        cbNivel.setValue(null);
+
+        if (musica || tecnologia || deportes || cultura) {
+            // Todas las categorías mantienen los mismos controles comunes.
+            cbPublico.setPromptText("Escribe el público objetivo");
+        }
+    }
+
+
+    /**
+     * Aplica al contenedor principal la clase CSS asociada a una categoría.
+     *
+     * <p>Primero elimina las clases visuales de las categorías anteriores
+     * y después incorpora la correspondiente a la selección actual.
+     * De esta forma, los estilos definidos en la hoja CSS pueden adaptar
+     * los colores del formulario sin acumular clases incompatibles.</p>
+     *
+     * @param categoria categoría cuya paleta visual se desea aplicar
+     */
+    private void aplicarPaletaCategoria(String categoria) {
+        contenedorFormulario.getStyleClass().removeAll(
+                "evento-musica", "evento-tecnologia", "evento-deportes", "evento-cultura");
+
+        String clase = switch (categoria) {
+            case "Música" -> "evento-musica";
+            case "Tecnología" -> "evento-tecnologia";
+            case "Deportes" -> "evento-deportes";
+            case "Cultura" -> "evento-cultura";
+            default -> null;
+        };
+
+        if (clase != null) {
+            contenedorFormulario.getStyleClass().add(clase);
+        }
+    }
+
+
+    /**
+     * Obtiene y valida la fecha escrita en el editor del DatePicker.
+     *
+     * <p>El texto introducido se analiza utilizando el formato estricto
+     * definido por {@code FORMATO_FECHA}. Cuando la fecha es válida,
+     * se actualiza también el valor interno del DatePicker.</p>
+     *
+     * <p>Los campos vacíos y las fechas que no cumplen el formato
+     * establecido se consideran entradas no válidas.</p>
+     *
+     * @return fecha convertida a {@link LocalDate}, o {@code null}
+     *         cuando el campo está vacío o contiene una fecha inválida
+     */
+    private LocalDate obtenerFechaIntroducida() {
+
+        String texto = dpFecha.getEditor().getText();
+
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+
+        try {
+
+            LocalDate fecha =
+                    LocalDate.parse(texto.trim(), FORMATO_FECHA);
+
+            dpFecha.setValue(fecha);
+
+            return fecha;
+
+        } catch (DateTimeParseException e) {
+            return null;
+        }
+    }
+
+
+    /**
+     * Configura el Spinner destinado a introducir el aforo del evento.
+     *
+     * <p>Establece un valor mínimo de 1 y un máximo de 1.000.000,
+     * con un valor inicial de 1. También incorpora un filtro de entrada
+     * para limitar el contenido del editor a caracteres numéricos
+     * y evitar entradas superiores a siete dígitos.</p>
+     *
+     * <p>La validación definitiva del valor introducido se realiza
+     * posteriormente durante el proceso de guardado.</p>
+     */
+    private void configurarAforo() {
+
+        SpinnerValueFactory.IntegerSpinnerValueFactory fabrica =
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                        1, 1_000_000, 1
+                );
+
+        spAforo.setValueFactory(fabrica);
+
+        TextFormatter<Integer> formatter = new TextFormatter<>(
+                new IntegerStringConverter(), 1,
+                cambio -> {
+                    String nuevoTexto = cambio.getControlNewText();
+
+                    if (nuevoTexto.isEmpty()
+                            || nuevoTexto.matches("\\d{1,7}")) {
+                        return cambio;
+                    }
+
+                    return null;
+                }
+        );
+
+        spAforo.getEditor().setTextFormatter(formatter);
+    }
+
+
+    /**
+     * Establece en el Spinner el aforo recuperado de un evento.
+     *
+     * <p>Convierte el texto recibido a un número entero y limita
+     * su valor al intervalo comprendido entre 1 y 1.000.000.</p>
+     *
+     * <p>Cuando el contenido no es numérico, se establece el valor
+     * predeterminado de 1.</p>
+     *
+     * @param texto valor textual del aforo almacenado en el evento
+     */
+    private void establecerAforo(String texto) {
+        try {
+            int valor = Integer.parseInt(texto);
+            spAforo.getValueFactory().setValue(Math.max(1, Math.min(1_000_000, valor)));
+        } catch (NumberFormatException e) {
+            spAforo.getValueFactory().setValue(1);
+        }
+    }
+
+
+    /**
+     * Restaura los valores de los tres deslizadores a partir del array.
+     *
+     * <p>Cada deslizador utiliza el índice indicado para localizar
+     * su valor en la estructura de datos. La conversión y el control
+     * de los límites se delegan en {@code enteroEntre()}.</p>
+     *
+     * @param datos array que contiene los datos del evento
+     * @param interes posición correspondiente a la valoración de interés
+     * @param difusion posición correspondiente a la valoración de difusión
+     * @param organizacion posición correspondiente a la valoración de organización
+     */
+    private void establecerSliders(String[] datos, int interes,
+                                   int difusion, int organizacion) {
+
+        slInteres.setValor(enteroEntre(dato(datos, interes)));
+        slDifusion.setValor(enteroEntre(dato(datos, difusion)));
+        slOrganizacion.setValor(enteroEntre(dato(datos, organizacion)));
+    }
+
+
+    /**
+     * Activa el botón de opción correspondiente a una modalidad.
+     *
+     * <p>Identifica las opciones Online e Híbrido. Para cualquier
+     * otro valor, selecciona Presencial como modalidad predeterminada.</p>
+     *
+     * @param modalidad modalidad que se desea restaurar en el formulario
+     */
+    private void seleccionarModalidad(String modalidad) {
+        selectorModalidad.setModalidad(modalidad);
+    }
+
+
+    /**
+     * Recupera un elemento de un array de datos con comprobación de límites.
+     *
+     * <p>Comprueba que el índice se encuentre dentro del rango disponible
+     * y que el valor almacenado no sea {@code null}. Esta protección
+     * permite manejar estructuras incompletas sin provocar errores
+     * de acceso a posiciones inexistentes.</p>
+     *
+     * @param datos array que contiene la información del evento
+     * @param indice posición del elemento que se desea recuperar
+     * @return valor correspondiente al índice indicado o una cadena vacía
+     *         cuando el índice no es válido o el contenido es nulo
+     */
+    private String dato(String[] datos, int indice) {
+        return indice >= 0 && indice < datos.length && datos[indice] != null ? datos[indice] : "";
+    }
+
+
+    /**
+     * Convierte una representación textual ISO de fecha a LocalDate.
+     *
+     * <p>Este metodo se utiliza al recuperar fechas almacenadas
+     * en los registros CSV. Los valores vacíos o que no puedan
+     * interpretarse como fechas válidas producen un resultado nulo.</p>
+     *
+     * @param texto representación textual de la fecha, normalmente
+     *              en formato ISO {@code yyyy-MM-dd}
+     * @return objeto {@link LocalDate} cuando la conversión es válida;
+     *         {@code null} en caso de texto vacío o inválido
+     */
+    private LocalDate fecha(String texto) {
+        if (texto == null || texto.isBlank()) return null;
+        try {
+            return LocalDate.parse(texto);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+
+    /**
+     * Convierte un texto a un entero válido para los deslizadores.
+     *
+     * <p>El resultado se limita al intervalo comprendido entre 1 y 10.
+     * Si el texto no representa un número entero válido, se devuelve
+     * el valor predeterminado de 5.</p>
+     *
+     * @param texto valor textual que se desea convertir
+     * @return número entero comprendido entre 1 y 10, o 5 si la
+     *         conversión no es posible
+     */
+    private int enteroEntre(String texto) {
+        try {
+            return Math.clamp(Integer.parseInt(texto), 1, 10);
+        } catch (NumberFormatException e) {
+            return 5;
+        }
+    }
+
+
+    /**
+     * Controla la visibilidad y la participación de una fila en el diseño.
+     *
+     * <p>Además de modificar la propiedad de visibilidad, actualiza
+     * la propiedad {@code managed}. Esto permite que JavaFX reserve
+     * espacio para la fila únicamente cuando está visible, evitando
+     * huecos en el formulario.</p>
+     *
+     * @param fila contenedor horizontal que se desea controlar
+     * @param mostrar {@code true} para mostrar y gestionar la fila;
+     *                {@code false} para ocultarla y retirarla del diseño
+     */
+    private void mostrarFila(HBox fila, boolean mostrar) {
+        fila.setVisible(mostrar);
+        fila.setManaged(mostrar);
+    }
+
+
     /**
      * Presenta al usuario una ventana de alerta de tipo error.
      *
@@ -916,6 +926,7 @@ public class FormularioEventoController {
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
+
 
     /**
      * Presenta una notificación informativa al finalizar una operación.

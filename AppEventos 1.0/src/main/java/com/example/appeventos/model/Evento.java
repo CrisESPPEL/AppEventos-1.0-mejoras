@@ -20,6 +20,21 @@ import java.util.Arrays;
  * evitando que las modificaciones externas alteren accidentalmente los
  * datos almacenados en el objeto.</p>
  *
+ * <p> Índice de las funciones presentes en esta clase: </p>
+ * <ul>
+ *   <li> 1. Evento(String categoria, String[] datos) --> Línea 59 </li>
+ *   <li> 2. Evento(String id, String categoria, String[] datos) --> Línea 78 </li>
+ *   <li> 3. getId() --> Línea 89 </li>
+ *   <li> 4. getCategoria() --> Línea 98 </li>
+ *   <li> 5. getDatos() --> Línea 111 </li>
+ *   <li> 6. setDatos() --> Línea 125 </li>
+ *   <li> 7. getNombre() --> Línea 137 </li>
+ *   <li> 8. getLugar() --> Línea 154 </li>
+ *   <li> 9. getFecha() --> Línea 181 </li>
+ *   <li> 10. getModalidad() --> Línea 209 </li>
+ *   <li> 11. dato() --> Línea 235 </li>
+ * </ul>
+ *
  * @author Cristian
  * @version 1.0
  * @see com.example.appeventos.persistence.RepositorioEventosCSV

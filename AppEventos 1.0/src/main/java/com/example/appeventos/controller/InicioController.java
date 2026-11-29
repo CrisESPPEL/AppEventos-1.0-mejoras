@@ -19,8 +19,18 @@ import java.util.function.Consumer;
  * visual de las tarjetas de la responsabilidad de navegación
  * y apertura de formularios.</p>
  *
- * @see MainController
- * @see FormularioEventoController
+ * <p> Índice de las funciones presentes en esta clase: </p>
+ * <ul>
+ *   <li> 1. initialize() --> Línea 74 </li>
+ *   <li> 2. configurarCategoria() --> Línea 94 </li>
+ *   <li> 3. abrirMusica() --> Línea 105 </li>
+ *   <li> 4. abrirTecnologia() --> Línea 115 </li>
+ *   <li> 5. abrirDeportes() --> Línea 125 </li>
+ *   <li> 6. abrirCultura() --> Línea 135 </li>
+ * </ul>
+ *
+ * @see com.example.appeventos.controller.MainController
+ * @see com.example.appeventos.controller.FormularioEventoController
  */
 public class InicioController {
 

@@ -23,47 +23,43 @@
             <!-- Categoría -->
             <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Categoría" />
-                <ComboBox fx:id="cbCategoria" maxWidth="Infinity" prefWidth="300.0" />
+                <ComboBox fx:id="cbCategoria" />
             </HBox>
 
             <Separator />
             <!-- Nombre del evento -->
-            <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
-                <CampoTextoValidado fx:id="txtNombre"
-                                    titulo="Nombre del evento"
-                                    mensajeError="Introduce el nombre del evento."
-                                    maxWidth="Infinity"
-                                    HBox.hgrow="ALWAYS"/>
-            </HBox>
+            <CampoTextoValidado fx:id="txtNombre"
+                                titulo="Nombre del evento"
+                                mensajeError="Introduce el nombre del evento."/>
             <!-- Deporte o disciplina -->
             <HBox fx:id="filaDeporte" alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Deporte o disciplina" />
-                <TextField fx:id="txtDeporte" maxWidth="Infinity" promptText="Ej. Baloncesto" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="txtDeporte" promptText="Ej. Baloncesto" />
             </HBox>
             <!-- Tipo de evento -->
             <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Tipo de evento o actividad" />
-                <ComboBox fx:id="cbTipo" maxWidth="Infinity" promptText="Selecciona un tipo" HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="cbTipo" promptText="Selecciona un tipo" />
             </HBox>
             <!-- Tipo de tecnología o temática -->
             <HBox fx:id="filaTematica" alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Tecnología o temática" />
-                <TextField fx:id="txtTematica" maxWidth="Infinity" promptText="Temática principal" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="txtTematica" promptText="Temática principal" />
             </HBox>
             <!-- Nivel de evento de tecnología -->
             <HBox fx:id="filaNivel" alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Nivel" />
-                <ComboBox fx:id="cbNivel" maxWidth="Infinity" promptText="Selecciona un nivel" HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="cbNivel" promptText="Selecciona un nivel" />
             </HBox>
             <!-- Lugar de celebración del evento -->
             <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Lugar" />
-                <TextField fx:id="txtLugar" maxWidth="Infinity" promptText="Lugar de celebración" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="txtLugar" prefWidth="400.0" promptText="Lugar de celebración" />
             </HBox>
             <!-- Fecha de celebración del evento -->
             <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Fecha" />
-                <DatePicker fx:id="dpFecha" maxWidth="Infinity" promptText="Selecciona la fecha" HBox.hgrow="ALWAYS" />
+                <DatePicker fx:id="dpFecha" prefWidth="180.0" promptText="Selecciona la fecha"/>
             </HBox>
             <!-- Aforo máximo -->
             <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
@@ -73,12 +69,10 @@
             <!-- Público objetivo -->
             <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="Público objetivo" />
-                <ComboBox fx:id="cbPublico" maxWidth="Infinity" promptText="Escribe el público objetivo" HBox.hgrow="ALWAYS" />
+                <ComboBox fx:id="cbPublico" promptText="Escribe el público objetivo" />
             </HBox>
             <!-- Modalidad -->
-            <SelectorModalidad fx:id="selectorModalidad"
-                               titulo="Modalidad"
-                               maxWidth="Infinity"/>
+            <SelectorModalidad fx:id="selectorModalidad" titulo="Modalidad" />
             <!-- Inscripción previa -->
             <HBox fx:id="filaInscripcion" alignment="CENTER_LEFT" spacing="14.0" styleClass="form-row">
                 <Label prefWidth="215.0" styleClass="field-label" text="¿Requiere inscripción previa?" />
@@ -124,7 +118,10 @@
             <!-- Descripción del evento -->
             <VBox spacing="8.0">
                 <Label styleClass="field-label" text="Descripción del evento" />
-                <TextArea fx:id="txtDescripcion" prefRowCount="3" promptText="Añade una descripción" wrapText="true" />
+                <TextArea fx:id="txtDescripcion"
+                          prefRowCount="3"
+                          promptText="Añade una descripción"
+                          wrapText="true"/>
             </VBox>
             <!-- Limpiar y guardar formulario -->
             <HBox alignment="CENTER_RIGHT" spacing="10.0">

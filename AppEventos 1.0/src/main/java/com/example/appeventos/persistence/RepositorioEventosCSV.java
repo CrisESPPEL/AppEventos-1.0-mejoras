@@ -29,6 +29,20 @@ import java.util.List;
  * {@link IOException}, que deberán ser gestionadas por las capas
  * superiores de la aplicación.</p>
  *
+ * <p> Índice de las funciones presentes en esta clase: </p>
+ * <ul>
+ *   <li> 1. listarTodos() --> Línea 72 </li>
+ *   <li> 2. guardar() --> Línea 147 </li>
+ *   <li> 3. actualizar() --> Línea 178 </li>
+ *   <li> 4. columnasEsperadas() --> Línea 220 </li>
+ *   <li> 5. obtenerArchivo() --> Línea 254 </li>
+ *   <li> 6. crearCampos() --> Línea 277 </li>
+ *   <li> 7. serializar() --> Línea 296 </li>
+ *   <li> 8. escapar() --> Línea 318 </li>
+ *   <li> 9. leerRegistros() --> Línea 350 </li>
+ *   <li> 10. escribirArchivoAtomico() --> Línea 515 </li>
+ * </ul>
+ *
  * @author Cristian
  * @version 1.0
  * @see com.example.appeventos.model.Evento
@@ -114,34 +128,6 @@ public class RepositorioEventosCSV {
         return eventos;
     }
 
-    /**
-     * Determina el número de columnas que debe contener un registro CSV.
-     *
-     * <p>El recuento incluye la primera columna, reservada para el
-     * identificador del evento. La cantidad restante depende de la
-     * estructura de datos definida para cada categoría.</p>
-     *
-     * @param categoria categoría del evento cuyo formato se desea comprobar
-     * @return número total de columnas esperadas, incluido el identificador
-     * @throws IOException si la categoría no está contemplada
-     *                   por el repositorio
-     */
-    private int columnasEsperadas(String categoria) throws IOException {
-
-        return switch (categoria) {
-
-            // Incluye la columna inicial del identificador.
-            case "Música" -> 13;
-
-            case "Tecnología", "Deportes" -> 15;
-
-            case "Cultura" -> 14;
-
-            default -> throw new IOException(
-                    "Categoría desconocida: " + categoria
-            );
-        };
-    }
 
     /**
      * Almacena un evento nuevo en el archivo CSV de su categoría.
@@ -165,6 +151,7 @@ public class RepositorioEventosCSV {
         Files.writeString(archivo, registro, StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     }
+
 
     /**
      * Actualiza los datos de un evento previamente almacenado.
@@ -217,84 +204,36 @@ public class RepositorioEventosCSV {
         escribirArchivoAtomico(archivo, contenido.toString());
     }
 
+
     /**
-     * Sustituye el contenido de un archivo utilizando un archivo temporal.
+     * Determina el número de columnas que debe contener un registro CSV.
      *
-     * <p>Primero escribe el contenido completo en un archivo temporal
-     * situado en el mismo directorio que el archivo original. Después
-     * intenta reemplazar el original mediante {@link StandardCopyOption#ATOMIC_MOVE}.
-     * Si el sistema de archivos no admite movimientos atómicos, utiliza
-     * una sustitución convencional.</p>
+     * <p>El recuento incluye la primera columna, reservada para el
+     * identificador del evento. La cantidad restante depende de la
+     * estructura de datos definida para cada categoría.</p>
      *
-     * <p>El archivo temporal se elimina al finalizar la operación,
-     * tanto si la escritura termina correctamente como si se produce
-     * una excepción.</p>
-     *
-     * @param archivo ruta del archivo CSV que se desea sustituir
-     * @param contenido nuevo contenido completo que se escribirá
-     * @throws IOException si falla la creación, escritura, sustitución
-     *                     o eliminación del archivo temporal
+     * @param categoria categoría del evento cuyo formato se desea comprobar
+     * @return número total de columnas esperadas, incluido el identificador
+     * @throws IOException si la categoría no está contemplada
+     *                   por el repositorio
      */
-    private void escribirArchivoAtomico(Path archivo, String contenido)
-            throws IOException {
+    private int columnasEsperadas(String categoria) throws IOException {
 
-        Path temporal = Files.createTempFile(
-                archivo.getParent(),
-                archivo.getFileName().toString(),
-                ".tmp"
-        );
+        return switch (categoria) {
 
-        try {
+            // Incluye la columna inicial del identificador.
+            case "Música" -> 13;
 
-            Files.writeString(
-                    temporal,
-                    contenido,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.TRUNCATE_EXISTING,
-                    StandardOpenOption.WRITE
+            case "Tecnología", "Deportes" -> 15;
+
+            case "Cultura" -> 14;
+
+            default -> throw new IOException(
+                    "Categoría desconocida: " + categoria
             );
-
-            try {
-
-                Files.move(
-                        temporal,
-                        archivo,
-                        StandardCopyOption.REPLACE_EXISTING,
-                        StandardCopyOption.ATOMIC_MOVE
-                );
-
-            } catch (AtomicMoveNotSupportedException e) {
-
-                // Algunos sistemas de archivos no admiten movimientos atómicos.
-                Files.move(
-                        temporal,
-                        archivo,
-                        StandardCopyOption.REPLACE_EXISTING
-                );
-            }
-
-        } finally {
-
-            Files.deleteIfExists(temporal);
-        }
+        };
     }
 
-    /**
-     * Convierte un evento en una lista ordenada de campos.
-     *
-     * <p>El identificador se añade siempre en primera posición.
-     * A continuación, se incorporan los datos específicos devueltos
-     * por el modelo.</p>
-     *
-     * @param evento evento que se desea convertir
-     * @return lista de campos preparada para su serialización CSV
-     */
-    private List<String> crearCampos(Evento evento) {
-        List<String> campos = new ArrayList<>();
-        campos.add(evento.getId());
-        campos.addAll(List.of(evento.getDatos()));
-        return campos;
-    }
 
     /**
      * Obtiene la ruta del archivo CSV correspondiente a una categoría.
@@ -324,6 +263,25 @@ public class RepositorioEventosCSV {
         return carpetaDatos.resolve(nombre);
     }
 
+
+    /**
+     * Convierte un evento en una lista ordenada de campos.
+     *
+     * <p>El identificador se añade siempre en primera posición.
+     * A continuación, se incorporan los datos específicos devueltos
+     * por el modelo.</p>
+     *
+     * @param evento evento que se desea convertir
+     * @return lista de campos preparada para su serialización CSV
+     */
+    private List<String> crearCampos(Evento evento) {
+        List<String> campos = new ArrayList<>();
+        campos.add(evento.getId());
+        campos.addAll(List.of(evento.getDatos()));
+        return campos;
+    }
+
+
     /**
      * Convierte una lista de campos en una única línea CSV.
      *
@@ -342,6 +300,7 @@ public class RepositorioEventosCSV {
         }
         return String.join(";", escapados);
     }
+
 
     /**
      * Prepara un campo de texto para su almacenamiento en formato CSV.
@@ -366,6 +325,7 @@ public class RepositorioEventosCSV {
         }
         return texto;
     }
+
 
     /**
      * Lee y analiza los registros contenidos en un archivo CSV.
@@ -531,5 +491,68 @@ public class RepositorioEventosCSV {
         }
 
         return registros;
+    }
+
+
+    /**
+     * Sustituye el contenido de un archivo utilizando un archivo temporal.
+     *
+     * <p>Primero escribe el contenido completo en un archivo temporal
+     * situado en el mismo directorio que el archivo original. Después
+     * intenta reemplazar el original mediante {@link StandardCopyOption#ATOMIC_MOVE}.
+     * Si el sistema de archivos no admite movimientos atómicos, utiliza
+     * una sustitución convencional.</p>
+     *
+     * <p>El archivo temporal se elimina al finalizar la operación,
+     * tanto si la escritura termina correctamente como si se produce
+     * una excepción.</p>
+     *
+     * @param archivo ruta del archivo CSV que se desea sustituir
+     * @param contenido nuevo contenido completo que se escribirá
+     * @throws IOException si falla la creación, escritura, sustitución
+     *                     o eliminación del archivo temporal
+     */
+    private void escribirArchivoAtomico(Path archivo, String contenido)
+            throws IOException {
+
+        Path temporal = Files.createTempFile(
+                archivo.getParent(),
+                archivo.getFileName().toString(),
+                ".tmp"
+        );
+
+        try {
+
+            Files.writeString(
+                    temporal,
+                    contenido,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.TRUNCATE_EXISTING,
+                    StandardOpenOption.WRITE
+            );
+
+            try {
+
+                Files.move(
+                        temporal,
+                        archivo,
+                        StandardCopyOption.REPLACE_EXISTING,
+                        StandardCopyOption.ATOMIC_MOVE
+                );
+
+            } catch (AtomicMoveNotSupportedException e) {
+
+                // Algunos sistemas de archivos no admiten movimientos atómicos.
+                Files.move(
+                        temporal,
+                        archivo,
+                        StandardCopyOption.REPLACE_EXISTING
+                );
+            }
+
+        } finally {
+
+            Files.deleteIfExists(temporal);
+        }
     }
 }

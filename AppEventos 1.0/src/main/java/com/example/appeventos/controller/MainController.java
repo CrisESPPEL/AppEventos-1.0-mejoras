@@ -25,10 +25,24 @@ import java.io.IOException;
  * ventana principal, sustituyendo la vista anterior sin necesidad
  * de crear un escenario independiente para cada pantalla.</p>
  *
- * @see InicioController
- * @see FormularioEventoController
- * @see ListadoEventosController
- * @see Evento
+ * <p> Índice de las funciones presentes en esta clase: </p>
+ * <ul>
+ *   <li> 1. initialize() --> Línea 66 </li>
+ *   <li> 2. mostrarInicio() --> Línea 78 </li>
+ *   <li> 3. nuevoEvento() --> Línea 89 </li>
+ *   <li> 4. mostrarListado() --> Línea 105 </li>
+ *   <li> 5. mostrarFormulario() --> Línea 134 </li>
+ *   <li> 6. editarEvento() --> Línea 156 </li>
+ *   <li> 7. cargarVista() --> Línea 174 </li>
+ *   <li> 8. mostrarContenido() --> Línea 198 </li>
+ *   <li> 9. crearLoader() --> Línea 213 </li>
+ *   <li> 10. mostrarError() --> Línea 225 </li>
+ * </ul>
+ *
+ * @see com.example.appeventos.controller.InicioController
+ * @see com.example.appeventos.controller.FormularioEventoController
+ * @see com.example.appeventos.controller.ListadoEventosController
+ * @see com.example.appeventos.model.Evento
  */
 public class MainController {
 

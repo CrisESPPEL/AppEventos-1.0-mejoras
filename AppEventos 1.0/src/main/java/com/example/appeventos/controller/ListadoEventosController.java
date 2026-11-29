@@ -30,9 +30,20 @@ import java.util.function.Consumer;
  * del evento seleccionado mediante una función de retorno
  * proporcionada por el controlador principal.</p>
  *
- * @see Evento
- * @see RepositorioEventosCSV
+ * <p> Índice de las funciones presentes en esta clase: </p>
+ * <ul>
+ *   <li> 1. initialize() --> Línea 107 </li>
+ *   <li> 2. configurar() --> Línea 158 </li>
+ *   <li> 3. editarSeleccionado() --> Línea 174 </li>
+ *   <li> 4. recargarListado() --> Línea 191 </li>
+ *   <li> 5. cargarEventos() --> Línea 208 </li>
+ *   <li> 6. mostrarAviso() --> Línea 229 </li>
+ * </ul>
+ *
+ * @see com.example.appeventos.model.Evento
+ * @see com.example.appeventos.persistence.RepositorioEventosCSV
  */
+
 public class ListadoEventosController {
 
     /**
@@ -49,6 +60,7 @@ public class ListadoEventosController {
     @FXML private TableColumn<Evento, String> columnaLugar;
     @FXML private TableColumn<Evento, String> columnaModalidad;
 
+
     /**
      * Colección observable que contiene los eventos mostrados en la tabla.
      *
@@ -57,11 +69,13 @@ public class ListadoEventosController {
      */
     private final ObservableList<Evento> eventos = FXCollections.observableArrayList();
 
+
     /**
      * Acceso a la capa de persistencia utilizada para recuperar
      * los eventos almacenados en los archivos CSV.
      */
     private final RepositorioEventosCSV repositorio = new RepositorioEventosCSV();
+
 
     /**
      * Función de retorno que comunica al controlador principal
@@ -71,6 +85,7 @@ public class ListadoEventosController {
      * llamadas a una referencia no inicializada.</p>
      */
     private Consumer<Evento> accionEditar = evento -> { };
+
 
     /**
      * Inicializa la tabla y carga los eventos disponibles.
@@ -126,6 +141,7 @@ public class ListadoEventosController {
         cargarEventos();
     }
 
+
     /**
      * Registra la acción que se ejecutará al solicitar la edición
      * de un evento desde el listado.
@@ -142,6 +158,7 @@ public class ListadoEventosController {
     public void configurar(Consumer<Evento> accionEditar) {
         this.accionEditar = accionEditar == null ? evento -> { } : accionEditar;
     }
+
 
     /**
      * Solicita la edición del evento seleccionado en la tabla.
@@ -163,6 +180,7 @@ public class ListadoEventosController {
         accionEditar.accept(seleccionado);
     }
 
+
     /**
      * Solicita una actualización del contenido mostrado en la tabla.
      *
@@ -173,6 +191,7 @@ public class ListadoEventosController {
     private void recargarListado() {
         cargarEventos();
     }
+
 
     /**
      * Recupera los eventos almacenados y actualiza la colección observable.
@@ -197,6 +216,7 @@ public class ListadoEventosController {
             alerta.showAndWait();
         }
     }
+
 
     /**
      * Muestra una notificación informativa relacionada con el listado.
