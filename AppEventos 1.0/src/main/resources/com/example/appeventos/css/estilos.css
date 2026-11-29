@@ -549,3 +549,184 @@
     -fx-font-weight: bold;
     -fx-cursor: hand;
 }
+
+
+/* =========================================================
+   11. COMPONENTES PERSONALIZADOS DE LA BIBLIOTECA
+   ========================================================= */
+
+/* ---------- CAMPO DE TEXTO VALIDADO ---------- */
+
+.campo-texto-validado {
+    -fx-spacing: 7px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.campo-texto-titulo {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.campo-texto-input {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 9px 12px;
+    -fx-font-size: 13px;
+}
+
+.campo-texto-input:focused {
+    -fx-border-color: tipo-a;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(124, 58, 237, 0.18),
+            8, 0.1, 0, 2
+    );
+}
+
+.campo-mensaje-error {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+
+/* ---------- VALORACIÓN DEL EVENTO ---------- */
+
+.valoracion-evento {
+    -fx-spacing: 8px;
+    -fx-padding: 10px 12px;
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.valoracion-titulo {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.valoracion-valor {
+    -fx-background-color: tipo-suave-a;
+    -fx-background-radius: 9px;
+    -fx-border-color: tipo-borde;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-text-fill: tipo-texto;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.valoracion-slider {
+    -fx-padding: 8px 0;
+}
+
+.valoracion-slider .track {
+    -fx-background-color: #e9d5ff;
+    -fx-background-radius: 5px;
+    -fx-pref-height: 6px;
+}
+
+.valoracion-slider .thumb {
+    -fx-background-color: linear-gradient(
+            to bottom right,
+            tipo-a,
+            tipo-b
+    );
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(
+            gaussian,
+            rgba(124, 58, 237, 0.30),
+            7, 0.1, 0, 2
+    );
+}
+
+.valoracion-slider .thumb:hover {
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+.valoracion-slider .axis {
+    -fx-tick-label-fill: tipo-texto;
+}
+
+
+/* ---------- SELECTOR DE MODALIDAD ---------- */
+
+.selector-modalidad {
+    -fx-spacing: 9px;
+    -fx-padding: 10px 12px;
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+}
+
+.modalidad-titulo {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.modalidad-opciones {
+    -fx-spacing: 8px;
+}
+
+/* Aspecto de botón para cada opción */
+.modalidad-opcion {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 9px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-padding: 9px 16px;
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+/* Ocultamos el círculo tradicional del RadioButton */
+.modalidad-opcion > .radio {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.modalidad-opcion > .radio > .dot {
+    -fx-background-color: transparent;
+}
+
+/* Opción seleccionada */
+.modalidad-opcion:selected {
+    -fx-background-color: linear-gradient(
+            to right,
+            tipo-a,
+            tipo-b
+    );
+    -fx-border-color: tipo-a;
+    -fx-text-fill: white;
+}
+
+/* Hover */
+.modalidad-opcion:hover {
+    -fx-border-color: tipo-a;
+    -fx-background-color: tipo-suave-a;
+}
+
+/* Mantenemos el texto blanco en el estado seleccionado */
+.modalidad-opcion:selected:hover {
+    -fx-background-color: linear-gradient(
+            to right,
+            tipo-a,
+            tipo-b
+    );
+    -fx-text-fill: white;
+}

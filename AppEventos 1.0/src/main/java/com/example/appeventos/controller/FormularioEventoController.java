@@ -839,12 +839,13 @@ public class FormularioEventoController {
      * @param difusion posición correspondiente a la valoración de difusión
      * @param organizacion posición correspondiente a la valoración de organización
      */
-     private void establecerSliders(String[] datos, int interes,
+    private void establecerSliders(String[] datos, int interes,
                                    int difusion, int organizacion) {
-         slInteres.setValor(interes);
-         slDifusion.setValor(difusion);
-         slOrganizacion.setValor(organizacion);
-     }
+
+        slInteres.setValor(enteroEntre(dato(datos, interes)));
+        slDifusion.setValor(enteroEntre(dato(datos, difusion)));
+        slOrganizacion.setValor(enteroEntre(dato(datos, organizacion)));
+    }
 
     /**
      * Convierte un texto a un entero válido para los deslizadores.
