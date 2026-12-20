@@ -5,30 +5,49 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<!-- Este fichero, listado-eventos.fxml, controla la vista del apartado del listado de eventos en formato de tabla. -->
-
-<VBox spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<VBox maxWidth="1220.0" spacing="16.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.appeventos.controller.ListadoEventosController" styleClass="list-view">
+    <padding><Insets top="16.0" right="0.0" bottom="20.0" left="0.0"/></padding>
 
-    <padding><Insets top="12.0" right="4.0" bottom="12.0" left="4.0"/></padding>
-    <!-- Título -->
-    <Label text="Listado de eventos" styleClass="section-title" />
-    <!-- Subtítulo -->
-    <Label text="Selecciona una fila y pulsa Modificar para abrir el formulario con los datos actuales." wrapText="true" styleClass="body-text" />
-    <!-- Tabla de eventos guardados -->
-    <TableView fx:id="tablaEventos" VBox.vgrow="ALWAYS" prefHeight="420.0">
-        <columns>
-            <TableColumn fx:id="columnaNombre" text="Nombre" prefWidth="190.0" />
-            <TableColumn fx:id="columnaCategoria" text="Categoría" prefWidth="115.0" />
-            <TableColumn fx:id="columnaFecha" text="Fecha" prefWidth="110.0" />
-            <TableColumn fx:id="columnaLugar" text="Lugar" prefWidth="165.0" />
-            <TableColumn fx:id="columnaModalidad" text="Modalidad" prefWidth="110.0" />
-        </columns>
-    </TableView>
-    <!-- Botones inferiores para recargar la página o modificar el evento seleccionado -->
-    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+    <VBox spacing="8.0" styleClass="list-hero">
+        <Label text="AGENDA" styleClass="hero-eyebrow" />
+        <Label text="Listado de eventos" styleClass="section-title" />
+        <Label text="Consulta y modifica los eventos guardados en todas las categorías."
+               wrapText="true" styleClass="body-text" />
+    </VBox>
+
+    <VBox spacing="0.0" VBox.vgrow="ALWAYS" styleClass="table-card">
+        <TableView fx:id="tablaEventos" VBox.vgrow="ALWAYS" prefHeight="420.0">
+            <placeholder>
+                <VBox alignment="CENTER" spacing="11.0" styleClass="table-empty-state">
+                    <StackPane styleClass="empty-state-icon">
+                        <SVGPath styleClass="empty-state-line-icon"
+                                 content="M4 6 H20 V21 H4 Z M8 3 V8 M16 3 V8 M4 11 H20 M12 14 V18 M10 16 H14" />
+                    </StackPane>
+                    <Label text="Aún no hay eventos" styleClass="empty-state-title" />
+                    <Label text="Los eventos que crees aparecerán aquí para que puedas consultarlos y modificarlos."
+                           wrapText="true" styleClass="empty-state-caption" />
+                </VBox>
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="columnaNombre" text="Nombre" prefWidth="210.0" />
+                <TableColumn fx:id="columnaCategoria" text="Categoría" prefWidth="135.0" />
+                <TableColumn fx:id="columnaFecha" text="Fecha" prefWidth="120.0" />
+                <TableColumn fx:id="columnaLugar" text="Lugar" prefWidth="205.0" />
+                <TableColumn fx:id="columnaModalidad" text="Modalidad" prefWidth="125.0" />
+            </columns>
+        </TableView>
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="list-toolbar">
+        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+            <Label text="Gestiona tu agenda" styleClass="toolbar-title" />
+            <Label text="Selecciona una fila para editar sus datos." styleClass="toolbar-caption" />
+        </VBox>
         <Button text="Recargar" onAction="#recargarListado" styleClass="secondary-button" />
         <Button text="Modificar seleccionado" onAction="#editarSeleccionado" styleClass="primary-button" />
     </HBox>

@@ -1,10 +1,14 @@
 package com.example.appeventos.controller;
 
 import com.example.appeventos.model.Evento;
+import com.example.appeventos.util.EstiloDialogos;
+import com.example.appeventos.util.Microanimaciones;
+import com.example.appeventos.util.TemaVisual;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -54,6 +58,7 @@ public class MainController {
      * las pantallas disponibles.</p>
      */
     @FXML private VBox contenedorCentral;
+    @FXML private Button btnTema;
 
     /**
      * Inicializa el controlador principal y carga la pantalla de inicio.
@@ -198,6 +203,8 @@ public class MainController {
     private void mostrarContenido(Parent vista) {
         contenedorCentral.getChildren().setAll(vista);
         VBox.setVgrow(vista, javafx.scene.layout.Priority.ALWAYS);
+        Microanimaciones.aplicarHover(vista);
+        Microanimaciones.animarEntrada(vista);
     }
 
     /**
@@ -224,9 +231,21 @@ public class MainController {
      */
     private void mostrarError(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
+        EstiloDialogos.aplicar(alerta);
         alerta.setTitle("AppEventos");
         alerta.setHeaderText("Ha ocurrido un error");
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+
+    @FXML
+    private void alternarTema() {
+        boolean oscuro = TemaVisual.alternar(contenedorCentral.getScene());
+        btnTema.setText(oscuro ? "Tema claro" : "Tema oscuro");
+    }
+
+    @FXML
+    private void alternarTamanoTexto() {
+        TemaVisual.alternarTexto(contenedorCentral.getScene());
     }
 }

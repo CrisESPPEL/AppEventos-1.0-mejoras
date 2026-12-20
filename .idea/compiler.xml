@@ -9,5 +9,8 @@
         <module name="appeventos" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="appeventos" target="25" />
+    </bytecodeTargetLevel>
   </component>
 </project>

@@ -6,6 +6,7 @@ import com.cristian.appeventos.componentes.SelectorModalidad;
 
 import com.example.appeventos.model.Evento;
 import com.example.appeventos.persistence.RepositorioEventosCSV;
+import com.example.appeventos.util.EstiloDialogos;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -921,6 +922,7 @@ public class FormularioEventoController {
      */
     private void mostrarError(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.ERROR);
+        EstiloDialogos.aplicar(alerta);
         alerta.setTitle("AppEventos");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
@@ -938,6 +940,7 @@ public class FormularioEventoController {
      */
     private void mostrarConfirmacion(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        EstiloDialogos.aplicar(alerta);
         alerta.setTitle("AppEventos");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);

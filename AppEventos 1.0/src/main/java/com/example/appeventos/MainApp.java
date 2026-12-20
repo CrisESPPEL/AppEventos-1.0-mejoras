@@ -1,5 +1,7 @@
 package com.example.appeventos;
 
+import com.example.appeventos.util.Microanimaciones;
+import com.example.appeventos.util.TemaVisual;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -7,7 +9,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.util.Objects;
 
 /**
  * Punto de entrada principal de la aplicación AppEventos.
@@ -55,8 +56,8 @@ public class MainApp extends Application {
         Scene scene = new Scene(root, 1100, 720);
 
         // Aplicamos el CSS
-        scene.getStylesheets().add(
-                Objects.requireNonNull(MainApp.class.getResource("/com/example/appeventos/css/estilos.css")).toExternalForm());
+        TemaVisual.aplicar(scene, false);
+        Microanimaciones.aplicarHover(root);
 
         // Características de la escena
         stage.setTitle("AppEventos v1.0");

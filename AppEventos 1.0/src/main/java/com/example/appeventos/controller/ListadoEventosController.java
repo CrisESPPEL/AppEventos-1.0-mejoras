@@ -2,14 +2,19 @@ package com.example.appeventos.controller;
 
 import com.example.appeventos.model.Evento;
 import com.example.appeventos.persistence.RepositorioEventosCSV;
+import com.example.appeventos.util.EstiloDialogos;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableRow;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
+import javafx.scene.shape.SVGPath;
 
 import java.io.IOException;
 import java.util.function.Consumer;
@@ -107,6 +112,29 @@ public class ListadoEventosController {
     private void initialize() {
         columnaNombre.setCellValueFactory(celda -> new ReadOnlyStringWrapper(celda.getValue().getNombre()));
         columnaCategoria.setCellValueFactory(celda -> new ReadOnlyStringWrapper(celda.getValue().getCategoria()));
+        columnaCategoria.setCellFactory(columna -> new TableCell<>() {
+            @Override
+            protected void updateItem(String categoria, boolean vacia) {
+                super.updateItem(categoria, vacia);
+                if (vacia || categoria == null || categoria.isBlank()) {
+                    setText(null);
+                    setGraphic(null);
+                    return;
+                }
+
+                SVGPath icono = new SVGPath();
+                icono.setContent(iconoCategoria(categoria));
+                icono.getStyleClass().add("table-category-icon");
+
+                Label nombre = new Label(categoria);
+                nombre.getStyleClass().add("table-category-name");
+
+                HBox etiqueta = new HBox(6.0, icono, nombre);
+                etiqueta.getStyleClass().addAll("badge", claseCategoria(categoria));
+                setText(null);
+                setGraphic(etiqueta);
+            }
+        });
         columnaFecha.setCellValueFactory(celda -> new ReadOnlyStringWrapper(celda.getValue().getFecha()));
         columnaLugar.setCellValueFactory(celda -> new ReadOnlyStringWrapper(celda.getValue().getLugar()));
         columnaModalidad.setCellValueFactory(celda -> new ReadOnlyStringWrapper(celda.getValue().getModalidad()));
@@ -210,6 +238,7 @@ public class ListadoEventosController {
             eventos.setAll(repositorio.listarTodos());
         } catch (IOException e) {
             Alert alerta = new Alert(Alert.AlertType.ERROR);
+            EstiloDialogos.aplicar(alerta);
             alerta.setTitle("Error al cargar eventos");
             alerta.setHeaderText(null);
             alerta.setContentText("No se pudieron leer los archivos CSV: " + e.getMessage());
@@ -228,9 +257,30 @@ public class ListadoEventosController {
      */
     private void mostrarAviso(String mensaje) {
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        EstiloDialogos.aplicar(alerta);
         alerta.setTitle("Listado de eventos");
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+
+    private String iconoCategoria(String categoria) {
+        return switch (categoria) {
+            case "Música" -> "M9 18 V5 L21 3 V16 M9 18 C9 20 7 21 5 21 S2 20 2 18 S4 15 6 15 S9 16 9 18 M21 16 C21 18 19 19 17 19 S14 18 14 16 S16 13 18 13 S21 14 21 16";
+            case "Tecnología" -> "M5 5 H19 V19 H5 Z M9 9 H15 V15 H9 Z M9 2 V5 M15 2 V5 M9 19 V22 M15 19 V22 M2 9 H5 M2 15 H5 M19 9 H22 M19 15 H22";
+            case "Deportes" -> "M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M8 4 L9 8 L6 11 L3.5 10 M16 4 L15 8 L18 11 L20.5 10 M9 8 H15 M6 11 L8 17 L12 20 M18 11 L16 17 L12 20";
+            case "Cultura" -> "M12 3 L14.5 9.5 L21.5 10 L16 14.5 L17.8 21 L12 17.2 L6.2 21 L8 14.5 L2.5 10 L9.5 9.5 Z";
+            default -> "M12 3 V21 M3 12 H21";
+        };
+    }
+
+    private String claseCategoria(String categoria) {
+        return switch (categoria) {
+            case "Música" -> "evento-musica";
+            case "Tecnología" -> "evento-tecnologia";
+            case "Deportes" -> "evento-deportes";
+            case "Cultura" -> "evento-cultura";
+            default -> "";
+        };
     }
 }

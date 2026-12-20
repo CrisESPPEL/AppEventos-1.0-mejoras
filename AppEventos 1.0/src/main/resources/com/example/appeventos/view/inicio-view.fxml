@@ -2,67 +2,76 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.FlowPane?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<!-- Este fichero fxml, inicio-view.fxml, controla la vista del contenido del panel central del menú principal. -->
-<ScrollPane
-
-        fitToWidth="true"
-        hbarPolicy="NEVER"
-        vbarPolicy="AS_NEEDED"
-        xmlns="http://javafx.com/javafx/21"
-        xmlns:fx="http://javafx.com/fxml/1"
-        fx:controller="com.example.appeventos.controller.InicioController"
-        styleClass="home-scroll">
-
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.appeventos.controller.InicioController" styleClass="home-scroll">
     <content>
+        <StackPane alignment="TOP_CENTER" styleClass="page-scroll-content">
+            <VBox maxWidth="1040.0" spacing="16.0" styleClass="home-view">
+                <padding><Insets top="16.0" right="0.0" bottom="20.0" left="0.0"/></padding>
 
-        <VBox spacing="18.0" styleClass="home-view">
+                <VBox spacing="9.0" styleClass="home-hero">
+                    <Label text="PANEL DE GESTIÓN" styleClass="hero-eyebrow" />
+                    <Label text="¿Qué tipo de evento quieres gestionar?" styleClass="section-title" wrapText="true" />
+                    <Label text="Crea eventos por categoría o consulta y modifica los que ya están guardados."
+                           wrapText="true" styleClass="body-text" />
+                </VBox>
 
-            <padding><Insets top="18.0" right="4.0" bottom="12.0" left="4.0"/></padding>
-
-            <!-- Textos de la parte superior del menú central -->
-            <Label text="¿Qué tipo de evento quieres gestionar?" styleClass="section-title" />
-            <Label text="Crea eventos de cuatro categorías diferentes o consulta y modifica los que ya están guardados." wrapText="true" styleClass="body-text" />
-
-            <FlowPane hgap="16.0" vgap="16.0" prefWrapLength="680.0">
-                <!-- Evento de categoría Música -->
-                <VBox fx:id="tarjetaMusica" spacing="10.0" prefWidth="285.0" prefHeight="155.0" styleClass="category-card">
-                    <Label text="♫" styleClass="category-icon" />
-                    <Label text="Música" styleClass="category-title" />
-                    <Label text="Conciertos, festivales y recitales." wrapText="true" styleClass="body-text" />
+                <StackPane alignment="CENTER" styleClass="category-grid-wrap">
+                <GridPane hgap="16.0" vgap="16.0" styleClass="category-grid">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS" />
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS" />
+                    </columnConstraints>
+                <VBox fx:id="tarjetaMusica" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" spacing="12.0" minHeight="205.0" styleClass="category-card">
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <StackPane styleClass="category-icon"><SVGPath styleClass="line-icon" content="M9 18 V5 L21 3 V16 M9 18 C9 20 7 21 5 21 S2 20 2 18 S4 15 6 15 S9 16 9 18 M21 16 C21 18 19 19 17 19 S14 18 14 16 S16 13 18 13 S21 14 21 16" /></StackPane>
+                        <Label text="Música" styleClass="category-title" />
+                    </HBox>
+                    <Label text="Conciertos, festivales y recitales." wrapText="true" styleClass="body-text" VBox.vgrow="ALWAYS" />
                     <Button text="Crear evento de música" onAction="#abrirMusica" styleClass="primary-button" maxWidth="Infinity" />
                 </VBox>
-                <!-- Evento de categoría Tecnología -->
-                <VBox fx:id="tarjetaTecnologia" spacing="10.0" prefWidth="285.0" prefHeight="155.0" styleClass="category-card">
-                    <Label text="⌘" styleClass="category-icon" />
-                    <Label text="Tecnología" styleClass="category-title" />
-                    <Label text="Charlas, talleres, ferias y jornadas." wrapText="true" styleClass="body-text" />
+                <VBox fx:id="tarjetaTecnologia" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" spacing="12.0" minHeight="205.0" styleClass="category-card">
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <StackPane styleClass="category-icon"><SVGPath styleClass="line-icon" content="M5 5 H19 V19 H5 Z M9 9 H15 V15 H9 Z M9 2 V5 M15 2 V5 M9 19 V22 M15 19 V22 M2 9 H5 M2 15 H5 M19 9 H22 M19 15 H22" /></StackPane>
+                        <Label text="Tecnología" styleClass="category-title" />
+                    </HBox>
+                    <Label text="Charlas, talleres, ferias y jornadas." wrapText="true" styleClass="body-text" VBox.vgrow="ALWAYS" />
                     <Button text="Crear evento de tecnología" onAction="#abrirTecnologia" styleClass="primary-button" maxWidth="Infinity" />
                 </VBox>
-                <!-- Evento de categoría Deportes -->
-                <VBox fx:id="tarjetaDeportes" spacing="10.0" prefWidth="285.0" prefHeight="155.0" styleClass="category-card">
-                    <Label text="⚽" styleClass="category-icon" />
-                    <Label text="Deportes" styleClass="category-title" />
-                    <Label text="Torneos, competiciones y actividades." wrapText="true" styleClass="body-text" />
+                <VBox fx:id="tarjetaDeportes" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" spacing="12.0" minHeight="205.0" styleClass="category-card">
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <StackPane styleClass="category-icon"><SVGPath styleClass="line-icon" content="M12 3 A9 9 0 1 0 12 21 A9 9 0 1 0 12 3 M8 4 L9 8 L6 11 L3.5 10 M16 4 L15 8 L18 11 L20.5 10 M9 8 H15 M6 11 L8 17 L12 20 M18 11 L16 17 L12 20" /></StackPane>
+                        <Label text="Deportes" styleClass="category-title" />
+                    </HBox>
+                    <Label text="Torneos, competiciones y actividades." wrapText="true" styleClass="body-text" VBox.vgrow="ALWAYS" />
                     <Button text="Crear evento deportivo" onAction="#abrirDeportes" styleClass="primary-button" maxWidth="Infinity" />
                 </VBox>
-                <!-- Evento de categoría Cultura-->
-                <VBox fx:id="tarjetaCultura" spacing="10.0" prefWidth="285.0" prefHeight="155.0" styleClass="category-card">
-                    <Label text="★" styleClass="category-icon" />
-                    <Label text="Cultura" styleClass="category-title" />
-                    <Label text="Exposiciones, cine y encuentros culturales." wrapText="true" styleClass="body-text" />
+                <VBox fx:id="tarjetaCultura" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" spacing="12.0" minHeight="205.0" styleClass="category-card">
+                    <HBox alignment="CENTER_LEFT" spacing="12.0">
+                        <StackPane styleClass="category-icon"><SVGPath styleClass="line-icon" content="M12 3 L14.5 9.5 L21.5 10 L16 14.5 L17.8 21 L12 17.2 L6.2 21 L8 14.5 L2.5 10 L9.5 9.5 Z" /></StackPane>
+                        <Label text="Cultura" styleClass="category-title" />
+                    </HBox>
+                    <Label text="Exposiciones, cine y encuentros culturales." wrapText="true" styleClass="body-text" VBox.vgrow="ALWAYS" />
                     <Button text="Crear evento cultural" onAction="#abrirCultura" styleClass="primary-button" maxWidth="Infinity" />
                 </VBox>
-                <!-- Panel inferior central que muestra un mensaje sobre el listado de eventos -->
-            </FlowPane>
-            <VBox spacing="6.0" styleClass="info-card">
-                <Label text="¿Ya tienes eventos guardados?" styleClass="category-title" />
-                <Label text="Abre el listado para consultar todos los registros y editar sus datos sin crear una fila duplicada en el CSV."
-                       wrapText="true" styleClass="body-text" />
+                </GridPane>
+                </StackPane>
+
+                <VBox maxWidth="760.0" spacing="7.0" styleClass="info-card">
+                    <Label text="¿Ya tienes eventos guardados?" styleClass="category-title" />
+                    <Label text="Abre el listado para consultar los registros y editar sus datos."
+                           wrapText="true" styleClass="body-text" />
+                </VBox>
             </VBox>
-        </VBox>
+        </StackPane>
     </content>
 </ScrollPane>
